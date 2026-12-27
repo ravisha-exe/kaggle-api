@@ -1,0 +1,293 @@
+{
+  "info": {
+    "name": "Kaggle Lens API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://kaggleapi.devhubx.workers.dev/api/v1"
+    },
+    {
+      "key": "username",
+      "value": "jhoward"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Health schema',()=>{const d=pm.response.json();pm.expect(d.status).to.eql('ok');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exact profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/{{username}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Exact profile schema',()=>{const d=pm.response.json();pm.expect(d.data.username.toLowerCase()).to.eql(pm.variables.get('username').toLowerCase());});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Datasets",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/{{username}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Datasets schema',()=>{const d=pm.response.json();pm.expect(d.data.items).to.be.an('array'); pm.expect(d.data.items.every(x=>x.ref.toLowerCase().startsWith(pm.variables.get('username').toLowerCase()+'/'))).to.be.true;});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notebooks",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/{{username}}/notebooks"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Notebooks schema',()=>{const d=pm.response.json();pm.expect(d.data.search_discovery).to.be.true; pm.expect(d.data.items.every(x=>x.ref.toLowerCase().startsWith(pm.variables.get('username').toLowerCase()+'/'))).to.be.true;});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Models",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/{{username}}/models"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Models schema',()=>{const d=pm.response.json();pm.expect(d.data.items).to.be.an('array');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Second profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/zynicide"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Second profile schema',()=>{const d=pm.response.json();pm.expect(d.data.username.toLowerCase()).to.eql('zynicide');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Second datasets",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/zynicide/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Second datasets schema',()=>{const d=pm.response.json();pm.expect(d.data.items.every(x=>x.ref.startsWith('zynicide/'))).to.be.true;});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public model listing",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/google/models"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Public model listing schema',()=>{const d=pm.response.json();pm.expect(d.data.items.every(x=>x.ref.toLowerCase().startsWith('google/'))).to.be.true;});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "No exact user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/zzzz-unlikely-1f9915-kg"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+              "pm.test('No exact user schema',()=>{const d=pm.response.json();pm.expect(d.error.code).to.eql('profile_not_found');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid page",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/{{username}}/datasets?page=101"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+              "pm.test('Invalid page schema',()=>{const d=pm.response.json();pm.expect(d.error.code).to.eql('invalid_query');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid username",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/a%20b"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+              "pm.test('Invalid username schema',()=>{const d=pm.response.json();pm.expect(d.error.code).to.eql('invalid_username');});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
